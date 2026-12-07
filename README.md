@@ -1,8 +1,8 @@
 <div align="center">
-  <img src="assets/banner.png" alt="Ken Ira Lacson — Financial Risk Decisioning, Machine Learning, Portfolio Construction" width="100%" />
+  <img src="assets/banner.png" alt="Ken Ira Lacson — Decision Reliability for Financial ML" width="100%" />
 </div>
 
-**Financial risk decisioning:** calibrated, cost-sensitive, evaluation-first ML for credit, fraud, and financial risk.
+**Decision Reliability for Financial ML.** Evaluation-first machine learning for credit, fraud, and financial risk: calibrated, cost-sensitive, and valid under the data a decision actually sees.
 
 [LinkedIn](https://www.linkedin.com/in/ken-ira-lacson-852026343/) · [Email](mailto:keniralacson@gmail.com) · [Kaggle](https://www.kaggle.com/keniralacson) · [GitHub](https://github.com/kira-ml)
 
@@ -10,91 +10,70 @@
 
 > The binding constraint is usually the evaluation, not the model.
 
-I am specializing in **financial risk decisioning**: the evaluation and decision layer for credit, fraud, and risk models. My work combines risk modeling, calibration, cost-sensitive decisions, and valid evaluation under delayed or selective labels. The quant portfolio/risk work is the foundation, not the whole identity.
+I study **when a financial ML decision claim should be believed**. The work sits at the decision layer: calibrated probabilities, asymmetric costs, finite review capacity, delayed and selective labels, temporal validation, and model risk. The question is not only whether a model predicts well, but whether the evidence supports the action it is used for.
 
 My default is baseline-first, point-in-time, net-of-cost, and pre-registered where the claim allows it.
 
 | Research | Evaluation | Current |
 |:---|:---|:---|
-| Financial risk decisioning · credit · fraud · portfolio risk | Temporal · selective labels · calibration · cost-sensitive | Fraud/credit flagship · external review · model risk |
+| Decision reliability · credit · fraud · portfolio risk | Temporal · delayed/selective labels · calibration · cost-sensitive | Delayed-label flagship · model risk · external review |
 
 ---
 
 ## Focus
 
-**Financial risk decisioning.** The durable question is not which model wins; it is whether a risk decision is calibrated, cost-sensitive, and valid under the data the system actually sees.
+**Decision reliability.** A result can survive operational stress tests and still fail an evidence audit. I build and audit the measurement layer that makes a financial decision claim defensible.
 
 | Pillar | What I am building |
-|---|---|
-| **Risk domain** | Credit underwriting, fraud, loss forecasting, stress testing |
-| **Decision science** | Calibration, expected loss, capacity-constrained review, cost-sensitive thresholds |
-| **Valid evaluation** | Temporal validation, selective/delayed labels, off-policy evaluation, drift, model risk |
-
-The next few years are about depth in this problem space, not chasing model fashion.
+|:---|:---|
+| **Risk domain** | Account opening, transaction fraud, credit underwriting, loss forecasting |
+| **Decision science** | Calibration, expected cost, capacity-constrained review, cost-sensitive thresholds |
+| **Valid evaluation** | Temporal splits, delayed and selective labels, dependence-aware intervals, drift, pre-registration, claim ledgers |
 
 ---
 
-## Flagship work
+## Flagship project
 
-<sub>PROJECT 01 · RESEARCH</sub>
+<sub>FEATURED · RESEARCH + SYSTEM</sub>
 
-### Epistemic DRO
+### Delayed-Label Fraud Decisioning
 
-**Uncertainty-aware portfolio construction · pre-registered evaluation**
+**A seven-gate reliability audit of a cost-sensitive account-opening fraud policy.**
 
-**Question.** Does ML epistemic uncertainty improve the tail-risk/return trade-off of a distributionally robust mean–CVaR portfolio, net of costs?
+**Question.** Does an approve/review/block policy beat the best fair baseline under delayed, censored, and selective labels — and should the resulting claim be believed?
 
-**Result.** One completed negative result, two pre-holdout stops, and an untouched 2025–2026 holdout. The paper also shows why the information gate itself needed a power audit.
+**Design.** Bank Account Fraud (BAF) benchmark; chronological train/validation/test; calibration gate; frozen cost matrix; capacity-constrained review; paired bootstrap; pre-registered stress audits.
 
-`Python` `CVXPY` `LightGBM` `Conformal prediction` `Walk-forward`
+**Finding.** The original 57.91% headline against a 0.5 cut-off falls to a **22.29% net advantage** against the best fair cost-optimal baseline. An independent red-team audit then shows the 22.29% is a **concentrated tail effect**: under the pre-registered absolute top 1%, the top 1% of applications accounts for **103% of the net benefit**, and the other 99% are approximately flat to slightly worse. At 2% review capacity, the original comparator gave **0.00%**; the final A1 comparator gives **16.55%**. The "2-month delay" is **not identified**.
 
-[Paper](https://github.com/kira-ml/epistemic-dro/blob/main/paper/mini_paper.pdf) · [Repository](https://github.com/kira-ml/epistemic-dro)
+**Verdict.** The claim is **not reliable under the conjunctive R1–R7 rule**. It is a documented boundary result, not a production or external-validity claim. The contribution is the audit protocol, the correction, and the reproducible boundary.
 
-<sub>PROJECT 02 · RESEARCH</sub>
+**Artifacts.** [Paper (PDF)](https://github.com/kira-ml/delayed-label-fraud-decisioning/blob/main/paper/paper.pdf) · [One-page boundary result](https://github.com/kira-ml/delayed-label-fraud-decisioning/blob/main/docs/boundary_result.md) · [Code + reports](https://github.com/kira-ml/delayed-label-fraud-decisioning)
 
-### Robustfolio
+`Python` `scikit-learn` `LightGBM` `cost-sensitive learning` `calibration` `block bootstrap` `pre-registration` `model risk`
 
-**Evaluation benchmark for portfolio construction · null result**
+---
 
-**Question.** Does a robust portfolio method beat the best simple baseline after costs — once you account for having tried more than one method?
+## Selected work
 
-**Result.** Seven constructions, 168 out-of-sample months, and eight pre-registered gates. Both treatments fail. The comparator and the evaluation rule bind the verdict more than the model does.
+**Epistemic DRO** — uncertainty-aware mean–CVaR portfolios; pre-registered evaluation. One negative result, two pre-holdout stops, untouched 2025–2026 holdout. [Paper](https://github.com/kira-ml/epistemic-dro/blob/main/paper/mini_paper.pdf) · [Repo](https://github.com/kira-ml/epistemic-dro)
 
-`Python` `CVXPY` `Walk-forward` `Bootstrap inference`
+**Robustfolio** — evaluation benchmark for portfolio construction; seven methods, 168 out-of-sample months, eight pre-registered gates. Both treatments fail. [Working paper](https://github.com/kira-ml/robustfolio/blob/main/essays/robustfolio-working-paper.pdf) · [Repo](https://github.com/kira-ml/robustfolio)
 
-[Working paper](https://github.com/kira-ml/robustfolio/blob/main/essays/robustfolio-working-paper.pdf) · [Repository](https://github.com/kira-ml/robustfolio)
-
-<sub>PROJECT 03 · SYSTEM</sub>
-
-### Execution Lab
-
-**Execution costs and market impact · released system**
-
-**Question.** Given a target portfolio and a rebalance, which execution schedule minimizes expected cost plus timing risk — and does the strategy ranking survive realistic costs?
-
-**Result.** v0.1.0 · four schedules · 76 tests · capacity stress. Built to show what a flat 10-bps backtest assumption hides.
-
-`Python` `CLI` `Cost modeling` `Capacity analysis`
-
-[Repository](https://github.com/kira-ml/execution-lab) · [Method](https://github.com/kira-ml/execution-lab/blob/main/docs/METHOD.md)
+**Execution Lab** — execution costs and market impact; four schedules, 76 tests, capacity stress; released v0.1.0. [Repo](https://github.com/kira-ml/execution-lab) · [Method](https://github.com/kira-ml/execution-lab/blob/main/docs/METHOD.md)
 
 **Synthesis:** [Two nulls, one evaluation problem](https://github.com/kira-ml/robustfolio/blob/main/essays/two-nulls-one-evaluation-problem.md) — what the two research projects teach about comparator choice, power, gate error rates, and holdout discipline.
-
----
-
-## Next
-
-Building a financial-risk decisioning flagship: policy evaluation under selective and delayed fraud labels, plus a credit-risk validation study. The goal is an open benchmark and a tool a risk team can run on its own logs — not another fraud classifier.
 
 ---
 
 ## How I work
 
 | Principle | In practice |
-|---|---|
+|:---|:---|
 | **Baseline first** | A complex model must beat a simple regularized baseline on identical splits. |
 | **Point-in-time or not at all** | No random splits on temporal data; features are lagged; costs are net. |
 | **Pre-register the decision rule** | Comparator, metric, gates, and holdout are fixed before the result. |
+| **Audit the claim** | Check the tail sign, comparator history, and stress identification before promoting a result. |
 | **Report the null** | A clean negative result is a successful outcome if the protocol holds. |
 
 ---
@@ -103,34 +82,23 @@ Building a financial-risk decisioning flagship: policy evaluation under selectiv
 
 ```mermaid
 flowchart LR
-    A["Data"] --> B["ML"] --> C["Risk"] --> D["Portfolio"] --> E["Execution"] --> F["Evidence"]
+    A["Point-in-time data"] --> B["Calibrated model"] --> C["Cost-sensitive decision"] --> D["Evidence audit"]
     classDef paper fill:#F7F4EC,stroke:#C9C2B6,color:#14213D;
     classDef ink fill:#14213D,stroke:#14213D,color:#FFFFFF;
-    class A,B,C,D,E paper;
-    class F ink;
+    class A,B,C paper;
+    class D ink;
 ```
 
-*Point-in-time data → ML + uncertainty → risk model → portfolio construction → execution costs → net-of-cost evidence. The verdict is pre-registered before the result.*
-
----
-
-## Selected ML systems
-
-| Project | What it demonstrates |
-|---|---|
-| [Delayed-Label Fraud Decisioning](https://github.com/kira-ml/delayed-label-fraud-decisioning) | Cost-sensitive fraud policy under delayed, censored labels; chronological splits, a calibration gate, and a demo app. On the fair-baseline comparison, the policy reduces realized cost by 22.3% against the best simple rule. |
-| [Real-Time Fraud Detection](https://github.com/kira-ml/fraud-detection-real-time) | Leakage-free temporal pipeline with LightGBM; 0.7925 test PR-AUC at 0.03% FPR, with a Flask/Postgres audit trail. |
-| [MoE Factor Timing v2](https://github.com/kira-ml/moe-factor-timing-v2) | Probabilistic regime-aware factor allocation across six US equity factors; 627 out-of-sample decisions and a 248-month holdout. Inconclusive, with a DOI. |
-| [MAE Microstructure Denoising](https://github.com/kira-ml/mae-microstructure-denoising) | Self-supervised denoising of bid–ask noise with causal normalization; synthetic study with explicit limitations. |
+*Point-in-time data → calibrated model → cost-sensitive decision → evidence audit. The verdict is fixed before the result.*
 
 ---
 
 ## Toolkit
 
 | Layer | Tools |
-|---|---|
+|:---|:---|
 | **Modeling** | Python · PyTorch · scikit-learn · LightGBM · probabilistic models |
-| **Evaluation** | Walk-forward validation · bootstrap intervals · calibration · power analysis · deflated Sharpe |
+| **Evaluation** | Walk-forward validation · bootstrap intervals · calibration · power analysis · block dependence · claim ledgers |
 | **Quantitative finance** | CVXPY · mean–CVaR · DRO · covariance shrinkage · factor models · execution costs |
 | **Engineering** | pandas · NumPy · pytest · Git · GitHub Actions · Typst |
 
@@ -138,9 +106,11 @@ flowchart LR
 
 ## Currently
 
-Financial risk decisioning · credit/fraud decision systems · calibration · selective labels · model risk
+**BS Computer Science, specialization in Machine Learning** · National University (PH) · 2024–2028
 
-Open to ML/DS research internships in fintech/risk and quantitative research roles.
+Decision reliability · credit/fraud decision systems · calibration · delayed and selective labels · model risk
+
+Open to Summer 2027 ML/DS research internships in fintech/risk and quantitative research roles.
 
 ---
 
