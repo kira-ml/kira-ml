@@ -80,16 +80,11 @@ My default is baseline-first, point-in-time, net-of-cost, and pre-registered whe
 
 ## Research pipeline
 
-```mermaid
-flowchart LR
-    A["Point-in-time data"] --> B["Calibrated model"] --> C["Cost-sensitive decision"] --> D["Evidence audit"]
-    classDef paper fill:#F7F4EC,stroke:#C9C2B6,color:#14213D;
-    classDef ink fill:#14213D,stroke:#14213D,color:#FFFFFF;
-    class A,B,C paper;
-    class D ink;
-```
+| Point-in-time data | Calibrated model | Cost-sensitive decision | Evidence audit |
+|:---:|:---:|:---:|:---:|
+| Features lagged; no future aggregates | Reliability curves, ECE, stratified checks | Expected cost, capacity, actions | Comparator, tail sign, dependence, claim ledger |
 
-*Point-in-time data → calibrated model → cost-sensitive decision → evidence audit. The verdict is fixed before the result.*
+*The verdict is fixed before the result.*
 
 ---
 
