@@ -4,63 +4,104 @@
 
 ### Decision Reliability for Financial ML
 
-Most financial ML failures are not modeling failures. They are **evaluation failures**: a calibrated score is fed into a cost model nobody validated, a weak baseline makes the model look better than it is, a delayed label is treated as a negative, or a concentrated tail is reported as a broad gain.
+Financial ML is used to make decisions, not predictions. The hard part is not fitting a model; it is knowing whether the resulting decision claim is calibrated, cost-sensitive, and valid under the data the system actually sees.
 
-I build and audit the measurement layer that makes a financial decision claim defensible: calibrated probabilities, asymmetric costs, finite review capacity, delayed and selective labels, temporal validation, and model risk.
+I work on **Decision Reliability for Financial ML**: the measurement and decision layer that makes financial ML claims defensible across **fintech systems** and **quantitative investment strategies**. The questions recur across both: what is the decision unit, what label is observed and when, what does the comparator assume, and would the claim survive a fair re-run?
 
 [LinkedIn](https://www.linkedin.com/in/ken-ira-lacson-852026343/) · [Email](mailto:keniralacson@gmail.com) · [Kaggle](https://www.kaggle.com/keniralacson) · [GitHub](https://github.com/kira-ml)
 
 ---
 
+## Two domains, one question
+
+| Domain | Decision | What can invalidate the claim | Work |
+|:---|:---|:---|:---|
+| **FinTech** | Approve, review, or block an account application | Delayed/selective labels, finite review capacity, cost-matrix assumptions, weak baselines | Delayed-Label Fraud Decisioning |
+| **Quantitative Finance** | Allocate across assets; evaluate a strategy net of costs | Estimation uncertainty, execution costs, multiple testing, holdout reuse, tail risk | Epistemic DRO · Robustfolio · Execution Lab |
+
+The specialization is the method, not the domain. The domain determines the label, the cost, and the failure mode.
+
+---
+
 ## What decision reliability means here
 
-A model can pass calibration and still support a decision that should not be made. The work separates three layers:
+A model can pass calibration and still support a decision that should not be made. I separate three layers:
 
 | Layer | Question | What I build |
 |:---|:---|:---|
-| **Prediction** | Does `p` mean `P(fraud)` where the decision uses it? | Reliability curves, ECE, stratified calibration |
-| **Decision** | Does the action minimize expected cost under real capacity? | Approve/review/block argmin, cost matrix, capacity rules |
-| **Evidence** | Would the claim survive a fair comparison and a re-run? | Fair baselines, dependence-aware intervals, pre-registration, claim ledgers |
+| **Prediction** | Does `p` mean `P(fraud/default/return)` where the decision uses it? | Reliability curves, ECE, stratified calibration |
+| **Decision** | Does the action minimize expected cost or risk under real constraints? | Approve/review/block argmin, capacity rules, portfolio construction, execution schedules |
+| **Evidence** | Would the claim survive a fair comparison and a re-run? | Fair baselines, dependence-aware intervals, pre-registration, power audits, claim ledgers |
 
 The third layer is the specialization. A result can survive operational stress tests and still fail an evidence audit. I try to find that failure before someone deploys it.
 
 ---
 
-## Flagship: Delayed-Label Fraud Decisioning
+## Flagship projects
 
-**A seven-gate reliability audit of a cost-sensitive account-opening fraud policy.**
+### Delayed-Label Fraud Decisioning
 
-**Question.** Does an approve/review/block policy beat the best fair baseline under delayed, censored, and selective labels — and should the resulting claim be believed?
+**FinTech · account-opening fraud · delayed and selective labels**
 
-**Design.** Bank Account Fraud (BAF) benchmark; chronological train/validation/test; calibration gate; frozen cost matrix; capacity-constrained review; paired bootstrap; pre-registered stress audits.
+**Question.** Does an approve/review/block policy beat the best fair baseline when labels arrive late, censoring is explicit, and review capacity is finite — and should the claim be believed?
 
-**What the audit found.**
+**What I built.** A seven-gate reliability audit on the Bank Account Fraud benchmark: chronological splits, a calibration gate, a frozen cost matrix, capacity-constrained review, paired bootstrap, and pre-registered stress audits.
 
-| Check | Result |
-|:---|:---|
-| Unconstrained net advantage | 22.29% [19.71%, 24.95%] vs the best fair baseline |
-| Unconstrained absolute top 1% | 103% of net benefit; other 99% flat to slightly worse |
-| 2% review capacity | original comparator 0.00%; final A1 comparator 16.55% |
-| "2-month delay" | not identified |
-| Verdict | not reliable under the conjunctive R1–R7 rule |
+**What it shows.** The original 57.91% headline against a 0.5 cut-off falls to a **22.29% net advantage** against the best fair baseline. A red-team audit then shows that even 22.29% is a **concentrated tail effect**: the absolute top 1% accounts for **103% of the net benefit**, and the other 99% are flat to slightly worse. At 2% review capacity, the original comparator gave **0.00%**; the final A1 comparator gives **16.55%**. The "2-month delay" is **not identified**. The claim is **not reliable under R1–R7**; the project publishes the boundary result.
 
-**Why it matters.** The original 57.91% headline against a 0.5 cut-off was a threshold artifact. The fair-baseline correction cut it to 22.29%. The red-team audit then showed that even 22.29% is a concentrated tail effect, and that the capacity comparator had been amended after a null design check. The project did not rescue the headline; it published the boundary result. That is the specialization in practice.
+**What it demonstrates.** Fraud decisioning is a decision-reliability problem: a calibrated model and a chronological split are not enough if the comparator, the tail, or the stress identification is wrong.
 
-**Paper.** *When Robustness Is Not Reliability: A Correction Audit of Cost-Sensitive Account-Opening Fraud Decisions under Operational Stress.* [PDF](https://github.com/kira-ml/delayed-label-fraud-decisioning/blob/main/paper/paper.pdf) · [One-page boundary result](https://github.com/kira-ml/delayed-label-fraud-decisioning/blob/main/docs/boundary_result.md) · [Code + reports](https://github.com/kira-ml/delayed-label-fraud-decisioning)
+[Paper (PDF)](https://github.com/kira-ml/delayed-label-fraud-decisioning/blob/main/paper/paper.pdf) · [One-page boundary result](https://github.com/kira-ml/delayed-label-fraud-decisioning/blob/main/docs/boundary_result.md) · [Code + reports](https://github.com/kira-ml/delayed-label-fraud-decisioning)
 
-`Python` `scikit-learn` `LightGBM` `cost-sensitive learning` `calibration` `block bootstrap` `pre-registration` `model risk`
+`Python` `scikit-learn` `LightGBM` `cost-sensitive learning` `calibration` `block bootstrap` `pre-registration`
 
----
+### Epistemic DRO
 
-## Selected work
+**Quantitative Finance · portfolio construction · uncertainty-aware risk**
 
-| Project | Decision-reliability question | What it demonstrates |
-|:---|:---|:---|
-| **[Epistemic DRO](https://github.com/kira-ml/epistemic-dro)** · [Paper](https://github.com/kira-ml/epistemic-dro/blob/main/paper/mini_paper.pdf) | Does ML epistemic uncertainty improve the tail-risk/return trade-off net of costs? | Pre-registration, power audit, holdout discipline; one negative result and two pre-holdout stops |
-| **[Robustfolio](https://github.com/kira-ml/robustfolio)** · [Working paper](https://github.com/kira-ml/robustfolio/blob/main/essays/robustfolio-working-paper.pdf) | Does a robust portfolio method beat the best simple baseline after costs and multiple testing? | Comparator choice, null results, deflated claims; seven constructions, 168 out-of-sample months, eight gates |
-| **[Execution Lab](https://github.com/kira-ml/execution-lab)** · [Method](https://github.com/kira-ml/execution-lab/blob/main/docs/METHOD.md) | Does a strategy ranking survive realistic execution costs? | Cost-aware evaluation, capacity stress, released system; four schedules, 76 tests |
+**Question.** Does ML epistemic uncertainty improve the tail-risk/return trade-off of a distributionally robust mean–CVaR portfolio, net of costs?
 
-**Synthesis:** [Two nulls, one evaluation problem](https://github.com/kira-ml/robustfolio/blob/main/essays/two-nulls-one-evaluation-problem.md) — comparator choice, power, gate error rates, and holdout discipline.
+**What I built.** A pre-registered evaluation with an untouched 2025–2026 holdout, a power audit of the information gate, and a claim ledger separating measured, pre-registered, post-hoc, and not-claimed statements.
+
+**What it shows.** One completed negative result and two pre-holdout stops. The useful finding is not a better portfolio; it is that the evaluation gate itself can be underpowered. That is a decision-reliability result: the protocol, not the model, determines what can be claimed.
+
+**What it demonstrates.** The same evidence standard used for fraud decisions applies to portfolio construction: calibration, tail risk, multiple testing, and holdout discipline.
+
+[Paper](https://github.com/kira-ml/epistemic-dro/blob/main/paper/mini_paper.pdf) · [Repo](https://github.com/kira-ml/epistemic-dro)
+
+`Python` `CVXPY` `LightGBM` `conformal prediction` `walk-forward` `mean–CVaR` `DRO`
+
+### Robustfolio
+
+**Quantitative Finance · strategy evaluation · comparator and multiple-testing risk**
+
+**Question.** Does a robust portfolio method beat the best simple baseline after costs — once you account for having tried more than one method?
+
+**What I built.** An evaluation benchmark with seven constructions, 168 out-of-sample months, eight pre-registered gates, and a paired test with power analysis.
+
+**What it shows.** Both treatments fail. The comparator and the evaluation rule bind the verdict more than the model does. The null is reported as a successful outcome because the protocol held.
+
+**What it demonstrates.** Decision reliability is not only about labels; it is also about the multiplicity of strategy choices and the honesty of the comparator.
+
+[Working paper](https://github.com/kira-ml/robustfolio/blob/main/essays/robustfolio-working-paper.pdf) · [Repo](https://github.com/kira-ml/robustfolio)
+
+`Python` `CVXPY` `walk-forward` `bootstrap inference` `deflated claims`
+
+### Execution Lab
+
+**Quantitative Finance systems · execution costs · released tool**
+
+**Question.** Given a target portfolio and a rebalance, which execution schedule minimizes expected cost plus timing risk — and does the strategy ranking survive realistic costs?
+
+**What I built.** A released v0.1.0 system with four schedules, 76 tests, and a capacity stress test.
+
+**What it demonstrates.** A strategy that looks good at a flat 10-bps assumption can lose its ranking once spread, commission, impact, and timing risk are modeled. Decision reliability includes the execution layer.
+
+[Repo](https://github.com/kira-ml/execution-lab) · [Method](https://github.com/kira-ml/execution-lab/blob/main/docs/METHOD.md)
+
+`Python` `CLI` `cost modeling` `capacity analysis`
+
+**Synthesis:** [Two nulls, one evaluation problem](https://github.com/kira-ml/robustfolio/blob/main/essays/two-nulls-one-evaluation-problem.md) — what the quantitative projects teach about comparator choice, power, gate error rates, and holdout discipline.
 
 ---
 
@@ -90,7 +131,7 @@ The third layer is the specialization. A result can survive operational stress t
 
 **BS Computer Science, specialization in Machine Learning** · National University (PH) · 2024–2028
 
-Decision reliability · credit/fraud decision systems · calibration · delayed and selective labels · model risk
+Decision reliability · fintech decision systems · portfolio construction · calibration · delayed and selective labels · model risk
 
 Open to Summer 2027 ML/DS research internships in fintech/risk and quantitative research roles.
 
