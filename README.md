@@ -1,25 +1,35 @@
 <div align="center">
-  <img src="assets/banner.png" alt="Ken Ira Lacson — Decision Reliability for Financial ML" width="100%" />
+  <img src="assets/banner.png" alt="Ken Ira Lacson — Decision Reliability for High-Stakes ML/AI" width="100%" />
 </div>
 
-### Decision Reliability for Financial ML
+### Decision Reliability for High-Stakes ML/AI
 
-Financial ML is used to make decisions, not predictions. The hard part is not fitting a model; it is knowing whether the resulting decision claim is calibrated, cost-sensitive, and valid under the data the system actually sees.
+**Model risk & decision validation for ML systems in regulated finance — with a decision-reliability edge.**
 
-I work on **Decision Reliability for Financial ML**: the measurement and decision layer that makes financial ML claims defensible across **fintech systems** and **quantitative investment strategies**. The questions recur across both: what is the decision unit, what label is observed and when, what does the comparator assume, and would the claim survive a fair re-run?
+Financial ML is used to make decisions, not predictions. The same is now true of AI systems more broadly. The hard part is not fitting a model; it is knowing whether the resulting decision claim is calibrated, cost-sensitive, and valid under the data the system actually sees.
+
+I work on **Decision Reliability for High-Stakes ML/AI**: the measurement and decision layer that makes ML/AI claims defensible. Finance is the anchor — credit, fraud, onboarding, portfolio, execution — because the decisions are monetized, regulated, and data-rich. The method travels to any high-stakes decision where the cost of being wrong is real and someone must sign off.
 
 [LinkedIn](https://www.linkedin.com/in/ken-ira-lacson-852026343/) · [Email](mailto:keniralacson@gmail.com) · [Kaggle](https://www.kaggle.com/keniralacson) · [GitHub](https://github.com/kira-ml)
 
 ---
 
-## Two domains, one question
+## Two anchor domains, one question
 
 | Domain | Decision | What can invalidate the claim | Work |
 |:---|:---|:---|:---|
 | **FinTech** | Approve, review, or block an account application | Delayed/selective labels, finite review capacity, cost-matrix assumptions, weak baselines | Delayed-Label Fraud Decisioning |
 | **Quantitative Finance** | Allocate across assets; evaluate a strategy net of costs | Estimation uncertainty, execution costs, multiple testing, holdout reuse, tail risk | Epistemic DRO · Robustfolio · Execution Lab |
 
-The specialization is the method, not the domain. The domain determines the label, the cost, and the failure mode.
+The specialization is the method, not the domain. The domain determines the label, the cost, and the failure mode. Finance is where I can test the method against real costs, regulation, and outcome feedback; the same questions transfer to other high-stakes systems.
+
+---
+
+## The next domain: AI evaluation and assurance
+
+The same questions apply to LLM and agent systems: what is the decision unit, what label is observed, what does the eval assume, and would the claim survive a fair re-run? I am building toward **AI evaluation and assurance** — decision-relevant evals, reason-code audits, and AI governance — with finance as the first regulated testbed.
+
+This is the next leg, not a claimed body of work yet. The finance projects are the evidence; the AI evaluation artifact is the next proof point.
 
 ---
 
@@ -131,9 +141,9 @@ The third layer is the specialization. A result can survive operational stress t
 
 **BS Computer Science, specialization in Machine Learning** · National University (PH) · 2024–2028
 
-Decision reliability · fintech decision systems · portfolio construction · calibration · delayed and selective labels · model risk
+Decision reliability · model risk & validation · fintech decision systems · credit/fraud decisioning · calibration · delayed and selective labels · portfolio construction · AI evaluation & assurance (next)
 
-Open to Summer 2027 ML/DS research internships in fintech/risk and quantitative research roles.
+Open to Summer 2027 internships in model risk, decision science, credit/fraud strategy, AI evaluation/assurance, and quantitative research.
 
 ---
 
