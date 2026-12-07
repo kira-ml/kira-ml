@@ -46,7 +46,7 @@ The third layer is the specialization. A result can survive operational stress t
 
 **Why it matters.** The original 57.91% headline against a 0.5 cut-off was a threshold artifact. The fair-baseline correction cut it to 22.29%. The red-team audit then showed that even 22.29% is a concentrated tail effect, and that the capacity comparator had been amended after a null design check. The project did not rescue the headline; it published the boundary result. That is the specialization in practice.
 
-**Artifacts.** [Paper (PDF)](https://github.com/kira-ml/delayed-label-fraud-decisioning/blob/main/paper/paper.pdf) · [One-page boundary result](https://github.com/kira-ml/delayed-label-fraud-decisioning/blob/main/docs/boundary_result.md) · [Code + reports](https://github.com/kira-ml/delayed-label-fraud-decisioning)
+**Paper.** *When Robustness Is Not Reliability: A Correction Audit of Cost-Sensitive Account-Opening Fraud Decisions under Operational Stress.* [PDF](https://github.com/kira-ml/delayed-label-fraud-decisioning/blob/main/paper/paper.pdf) · [One-page boundary result](https://github.com/kira-ml/delayed-label-fraud-decisioning/blob/main/docs/boundary_result.md) · [Code + reports](https://github.com/kira-ml/delayed-label-fraud-decisioning)
 
 `Python` `scikit-learn` `LightGBM` `cost-sensitive learning` `calibration` `block bootstrap` `pre-registration` `model risk`
 
