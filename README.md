@@ -2,41 +2,31 @@
   <img src="assets/banner.png" alt="Ken Ira Lacson — Decision Reliability for Financial ML" width="100%" />
 </div>
 
-**Decision Reliability for Financial ML.** Evaluation-first machine learning for credit, fraud, and financial risk: calibrated, cost-sensitive, and valid under the data a decision actually sees.
+### Decision Reliability for Financial ML
+
+Most financial ML failures are not modeling failures. They are **evaluation failures**: a calibrated score is fed into a cost model nobody validated, a weak baseline makes the model look better than it is, a delayed label is treated as a negative, or a concentrated tail is reported as a broad gain.
+
+I build and audit the measurement layer that makes a financial decision claim defensible: calibrated probabilities, asymmetric costs, finite review capacity, delayed and selective labels, temporal validation, and model risk.
 
 [LinkedIn](https://www.linkedin.com/in/ken-ira-lacson-852026343/) · [Email](mailto:keniralacson@gmail.com) · [Kaggle](https://www.kaggle.com/keniralacson) · [GitHub](https://github.com/kira-ml)
 
 ---
 
-> The binding constraint is usually the evaluation, not the model.
+## What decision reliability means here
 
-I study **when a financial ML decision claim should be believed**. The work sits at the decision layer: calibrated probabilities, asymmetric costs, finite review capacity, delayed and selective labels, temporal validation, and model risk. The question is not only whether a model predicts well, but whether the evidence supports the action it is used for.
+A model can pass calibration and still support a decision that should not be made. The work separates three layers:
 
-My default is baseline-first, point-in-time, net-of-cost, and pre-registered where the claim allows it.
-
-| Research | Evaluation | Current |
+| Layer | Question | What I build |
 |:---|:---|:---|
-| Decision reliability · credit · fraud · portfolio risk | Temporal · delayed/selective labels · calibration · cost-sensitive | Delayed-label flagship · model risk · external review |
+| **Prediction** | Does `p` mean `P(fraud)` where the decision uses it? | Reliability curves, ECE, stratified calibration |
+| **Decision** | Does the action minimize expected cost under real capacity? | Approve/review/block argmin, cost matrix, capacity rules |
+| **Evidence** | Would the claim survive a fair comparison and a re-run? | Fair baselines, dependence-aware intervals, pre-registration, claim ledgers |
+
+The third layer is the specialization. A result can survive operational stress tests and still fail an evidence audit. I try to find that failure before someone deploys it.
 
 ---
 
-## Focus
-
-**Decision reliability.** A result can survive operational stress tests and still fail an evidence audit. I build and audit the measurement layer that makes a financial decision claim defensible.
-
-| Pillar | What I am building |
-|:---|:---|
-| **Risk domain** | Account opening, transaction fraud, credit underwriting, loss forecasting |
-| **Decision science** | Calibration, expected cost, capacity-constrained review, cost-sensitive thresholds |
-| **Valid evaluation** | Temporal splits, delayed and selective labels, dependence-aware intervals, drift, pre-registration, claim ledgers |
-
----
-
-## Flagship project
-
-<sub>FEATURED · RESEARCH + SYSTEM</sub>
-
-### Delayed-Label Fraud Decisioning
+## Flagship: Delayed-Label Fraud Decisioning
 
 **A seven-gate reliability audit of a cost-sensitive account-opening fraud policy.**
 
@@ -44,9 +34,17 @@ My default is baseline-first, point-in-time, net-of-cost, and pre-registered whe
 
 **Design.** Bank Account Fraud (BAF) benchmark; chronological train/validation/test; calibration gate; frozen cost matrix; capacity-constrained review; paired bootstrap; pre-registered stress audits.
 
-**Finding.** The original 57.91% headline against a 0.5 cut-off falls to a **22.29% net advantage** against the best fair cost-optimal baseline. An independent red-team audit then shows the 22.29% is a **concentrated tail effect**: under the pre-registered absolute top 1%, the top 1% of applications accounts for **103% of the net benefit**, and the other 99% are approximately flat to slightly worse. At 2% review capacity, the original comparator gave **0.00%**; the final A1 comparator gives **16.55%**. The "2-month delay" is **not identified**.
+**What the audit found.**
 
-**Verdict.** The claim is **not reliable under the conjunctive R1–R7 rule**. It is a documented boundary result, not a production or external-validity claim. The contribution is the audit protocol, the correction, and the reproducible boundary.
+| Check | Result |
+|:---|:---|
+| Unconstrained net advantage | 22.29% [19.71%, 24.95%] vs the best fair baseline |
+| Unconstrained absolute top 1% | 103% of net benefit; other 99% flat to slightly worse |
+| 2% review capacity | original comparator 0.00%; final A1 comparator 16.55% |
+| "2-month delay" | not identified |
+| Verdict | not reliable under the conjunctive R1–R7 rule |
+
+**Why it matters.** The original 57.91% headline against a 0.5 cut-off was a threshold artifact. The fair-baseline correction cut it to 22.29%. The red-team audit then showed that even 22.29% is a concentrated tail effect, and that the capacity comparator had been amended after a null design check. The project did not rescue the headline; it published the boundary result. That is the specialization in practice.
 
 **Artifacts.** [Paper (PDF)](https://github.com/kira-ml/delayed-label-fraud-decisioning/blob/main/paper/paper.pdf) · [One-page boundary result](https://github.com/kira-ml/delayed-label-fraud-decisioning/blob/main/docs/boundary_result.md) · [Code + reports](https://github.com/kira-ml/delayed-label-fraud-decisioning)
 
@@ -56,35 +54,24 @@ My default is baseline-first, point-in-time, net-of-cost, and pre-registered whe
 
 ## Selected work
 
-**Epistemic DRO** — uncertainty-aware mean–CVaR portfolios; pre-registered evaluation. One negative result, two pre-holdout stops, untouched 2025–2026 holdout. [Paper](https://github.com/kira-ml/epistemic-dro/blob/main/paper/mini_paper.pdf) · [Repo](https://github.com/kira-ml/epistemic-dro)
+| Project | Decision-reliability question | What it demonstrates |
+|:---|:---|:---|
+| **[Epistemic DRO](https://github.com/kira-ml/epistemic-dro)** · [Paper](https://github.com/kira-ml/epistemic-dro/blob/main/paper/mini_paper.pdf) | Does ML epistemic uncertainty improve the tail-risk/return trade-off net of costs? | Pre-registration, power audit, holdout discipline; one negative result and two pre-holdout stops |
+| **[Robustfolio](https://github.com/kira-ml/robustfolio)** · [Working paper](https://github.com/kira-ml/robustfolio/blob/main/essays/robustfolio-working-paper.pdf) | Does a robust portfolio method beat the best simple baseline after costs and multiple testing? | Comparator choice, null results, deflated claims; seven constructions, 168 out-of-sample months, eight gates |
+| **[Execution Lab](https://github.com/kira-ml/execution-lab)** · [Method](https://github.com/kira-ml/execution-lab/blob/main/docs/METHOD.md) | Does a strategy ranking survive realistic execution costs? | Cost-aware evaluation, capacity stress, released system; four schedules, 76 tests |
 
-**Robustfolio** — evaluation benchmark for portfolio construction; seven methods, 168 out-of-sample months, eight pre-registered gates. Both treatments fail. [Working paper](https://github.com/kira-ml/robustfolio/blob/main/essays/robustfolio-working-paper.pdf) · [Repo](https://github.com/kira-ml/robustfolio)
-
-**Execution Lab** — execution costs and market impact; four schedules, 76 tests, capacity stress; released v0.1.0. [Repo](https://github.com/kira-ml/execution-lab) · [Method](https://github.com/kira-ml/execution-lab/blob/main/docs/METHOD.md)
-
-**Synthesis:** [Two nulls, one evaluation problem](https://github.com/kira-ml/robustfolio/blob/main/essays/two-nulls-one-evaluation-problem.md) — what the two research projects teach about comparator choice, power, gate error rates, and holdout discipline.
+**Synthesis:** [Two nulls, one evaluation problem](https://github.com/kira-ml/robustfolio/blob/main/essays/two-nulls-one-evaluation-problem.md) — comparator choice, power, gate error rates, and holdout discipline.
 
 ---
 
 ## How I work
 
-| Principle | In practice |
-|:---|:---|
-| **Baseline first** | A complex model must beat a simple regularized baseline on identical splits. |
-| **Point-in-time or not at all** | No random splits on temporal data; features are lagged; costs are net. |
-| **Pre-register the decision rule** | Comparator, metric, gates, and holdout are fixed before the result. |
-| **Audit the claim** | Check the tail sign, comparator history, and stress identification before promoting a result. |
-| **Report the null** | A clean negative result is a successful outcome if the protocol holds. |
-
----
-
-## Research pipeline
-
-| Point-in-time data | Calibrated model | Cost-sensitive decision | Evidence audit |
-|:---:|:---:|:---:|:---:|
-| Features lagged; no future aggregates | Reliability curves, ECE, stratified checks | Expected cost, capacity, actions | Comparator, tail sign, dependence, claim ledger |
-
-*The verdict is fixed before the result.*
+- **Baseline first.** A complex model must beat a simple regularized baseline on identical splits.
+- **Point-in-time or not at all.** No random splits on temporal data; features lagged; costs net.
+- **Pre-register the decision rule.** Comparator, metric, gates, and holdout fixed before the result.
+- **Audit the claim.** Check the tail sign, comparator history, and stress identification before promoting a result.
+- **Name the reversal.** Every claim has a stated condition that would change it.
+- **Report the null.** A clean negative result is a successful outcome if the protocol holds.
 
 ---
 
@@ -93,8 +80,8 @@ My default is baseline-first, point-in-time, net-of-cost, and pre-registered whe
 | Layer | Tools |
 |:---|:---|
 | **Modeling** | Python · PyTorch · scikit-learn · LightGBM · probabilistic models |
-| **Evaluation** | Walk-forward validation · bootstrap intervals · calibration · power analysis · block dependence · claim ledgers |
-| **Quantitative finance** | CVXPY · mean–CVaR · DRO · covariance shrinkage · factor models · execution costs |
+| **Evaluation** | Walk-forward · bootstrap intervals · calibration · power analysis · block dependence · claim ledgers |
+| **Decision / risk** | Cost-sensitive policies · expected cost · capacity · CVXPY · mean–CVaR · DRO · factor models |
 | **Engineering** | pandas · NumPy · pytest · Git · GitHub Actions · Typst |
 
 ---
